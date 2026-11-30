@@ -18,7 +18,6 @@ def main():
     out = process(df, params["process"]["corr_threshold"])
     Path("data/processed").mkdir(parents=True, exist_ok=True)
     out.to_csv("data/processed/dataset.csv", index=False)
-    print(f"{out.shape[1]} colonnes gardées")
-
+    print(f"{out.shape[0]} lignes, {out.shape[1]} colonnes gardées")
 if __name__ == "__main__":
     main()
