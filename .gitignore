@@ -222,6 +222,6 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 # --- ajouts atelier 1 ---
-data/
+data/**/*.csv
 models/
 reports/
