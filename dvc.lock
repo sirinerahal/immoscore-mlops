@@ -53,13 +53,17 @@ stages:
       nfiles: 4
     - path: src/train.py
       hash: md5
-      md5: 08e198991a09d1cb88da6680b97eea76
-      size: 528
+      md5: df59dcabc24dd896683540b57056c154
+      size: 795
+    params:
+      params.yaml:
+        train.model: foret_aleatoire
+        train.seed: 123
     outs:
     - path: models/model.pkl
       hash: md5
-      md5: 911b4b8791a90ad1d1e09b7cc40bdb9f
-      size: 758
+      md5: 37d192642d70cfffd88d2e470997acc5
+      size: 10343220
   evaluate:
     cmd: python src/eval.py
     deps:
@@ -70,14 +74,14 @@ stages:
       nfiles: 4
     - path: models/model.pkl
       hash: md5
-      md5: 911b4b8791a90ad1d1e09b7cc40bdb9f
-      size: 758
+      md5: 37d192642d70cfffd88d2e470997acc5
+      size: 10343220
     - path: src/eval.py
       hash: md5
-      md5: 09e81eb9940f0f2a67a3f1c5a9021122
-      size: 1634
+      md5: 3fdce1a2a88e301232074097fdd49cb3
+      size: 1791
     outs:
     - path: reports/metrics.json
       hash: md5
-      md5: c800540c28aa28bb0d151dd705f2a98f
+      md5: f3c5eebce99cd782007bb7072ef6ea7b
       size: 167
