@@ -1,3 +1,4 @@
+
 import json
 import pickle
 import subprocess
@@ -10,10 +11,14 @@ import mlflow
 import mlflow.sklearn
 
 from sklearn.metrics import mean_squared_error, r2_score
+
+
 def metrics(model, X, y):
     pred = model.predict(X)
-    return {"rmse": float(np.sqrt(mean_squared_error(y, pred))),
-            "r2": float(r2_score(y, pred))}
+    return {
+        "rmse": float(np.sqrt(mean_squared_error(y, pred))),
+        "r2": float(r2_score(y, pred))
+    }
 
 
 def main():
@@ -28,6 +33,7 @@ def main():
         res[part] = metrics(model, X, y)
 
     Path("reports").mkdir(exist_ok=True)
+
     with open("reports/metrics.json", "w") as f:
         json.dump(res, f, indent=2)
 
@@ -44,7 +50,8 @@ def main():
     with mlflow.start_run():
         mlflow.log_params({
             **params["process"],
-            **params["split"]
+            **params["split"],
+            **params["train"]
         })
 
         mlflow.log_metrics({
@@ -54,9 +61,15 @@ def main():
             "r2_test": res["test"]["r2"]
         })
 
-        mlflow.sklearn.log_model(model, name="model")
+        mlflow.sklearn.log_model(
+            model,
+            name="model",
+            skops_trusted_types=["sklearn.tree._tree.Tree"]
+        )
+
         mlflow.set_tag("git_commit", sha)
         mlflow.log_artifact("dvc.lock")
+
 
 if __name__ == "__main__":
     main()
